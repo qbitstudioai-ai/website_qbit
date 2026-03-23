@@ -1,0 +1,82 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-elevated);
+  background-image: radial-gradient(
+    ellipse 45% 55% at 8% 75%,
+    rgba(43, 49, 55, 0.55),
+    transparent 55%
+  );
+  border-block: 1px solid var(--border);
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  max-width: 720px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  border-color: rgba(255, 122, 0, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.cardHint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.arrow {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover .arrow {
+  color: var(--accent);
+  transform: translateX(3px);
+}

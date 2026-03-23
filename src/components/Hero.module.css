@@ -1,0 +1,113 @@
+.hero {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: clamp(3.5rem, 8vw, 5rem);
+}
+
+/* Узкий экран: одна колонка как раньше */
+.heroOuter {
+  width: 100%;
+}
+
+.heroCenter {
+  width: 100%;
+  min-width: 0;
+}
+
+.logoRail {
+  display: none;
+}
+
+/* Широкий экран: логотип в левом поле (1fr), контент по-прежнему min(1120px, 100% - 48px) */
+@media (min-width: 1480px) {
+  .heroOuter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(1120px, calc(100% - 48px)) minmax(0, 1fr);
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+    align-items: start;
+  }
+
+  .logoRail {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    /* Выровнять с заголовком: высота подписи + отступ (без дубля section padding) */
+    padding-top: 2.85rem;
+    min-width: 0;
+  }
+
+  .heroCenter {
+    grid-column: 2;
+  }
+
+  .heroLogoInline {
+    display: none !important;
+  }
+
+  .headlineRow {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr minmax(320px, 420px);
+  }
+}
+
+.headlineRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 1.25rem;
+}
+
+.heroLogo {
+  align-self: center;
+}
+
+.headlineRow .title {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .headlineRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+.title {
+  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0 0 1.25rem;
+  max-width: 16ch;
+  flex: 1;
+  min-width: 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin: 0 0 2rem;
+  max-width: 52ch;
+  font-size: 1.02rem;
+}
+
+.tags {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin: 0;
+  max-width: 52ch;
+  line-height: 1.5;
+}

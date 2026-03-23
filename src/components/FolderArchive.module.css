@@ -1,0 +1,155 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 72% 48% at 50% -8%, rgba(255, 122, 0, 0.07), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 85% 60%, rgba(43, 49, 55, 0.45), transparent 60%);
+}
+
+.folderGrid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2rem);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .folderGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .folderGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.emergeZone {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  margin-bottom: 0.5rem;
+}
+
+.filesStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.file {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.fileLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.fileBody {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .fileBody {
+    font-size: 0.8125rem;
+  }
+}
+
+.folder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: var(--surface);
+  border-radius: 0 0 var(--radius) var(--radius);
+  cursor: pointer;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-top: none;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.folder:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.folderOpen {
+  background: #1a1e22;
+  border-color: rgba(255, 122, 0, 0.25);
+  box-shadow: 0 0 32px var(--accent-soft);
+}
+
+.folderTab {
+  display: block;
+  height: 10px;
+  margin: 0 1.25rem;
+  margin-top: -1px;
+  border-radius: 4px 4px 0 0;
+  background: #1c2024;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.folderTab[data-active='true'] {
+  background: linear-gradient(180deg, rgba(255, 122, 0, 0.35), rgba(255, 122, 0, 0.08));
+  border-color: rgba(255, 122, 0, 0.55);
+  box-shadow: 0 -4px 20px var(--accent-soft);
+}
+
+.folderMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem 1.15rem;
+}
+
+.folderIndex {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.folderTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.folderOpen .folderTitle {
+  color: var(--text);
+}

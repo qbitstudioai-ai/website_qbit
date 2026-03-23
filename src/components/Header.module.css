@@ -1,0 +1,208 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+
+.headerScrolled {
+  background: rgba(15, 17, 19, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--border);
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  padding-block: 0.625rem;
+}
+
+/* Мобилка: логотип по центру, бургер справа */
+@media (max-width: 959px) {
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline-end: 3rem;
+  }
+
+  .centerCluster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .actions {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* Десктоп: логотип + навигация по центру экрана, телефон справа */
+@media (min-width: 960px) {
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 3.75rem;
+    padding-block: 0.5rem;
+    padding-inline-end: 0;
+  }
+
+  .centerCluster {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    justify-self: center;
+  }
+
+  .actions {
+    grid-column: 3;
+    justify-self: end;
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.navLink {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--text);
+}
+
+.desktop {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .desktop {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+}
+
+.actions {
+  flex-shrink: 0;
+}
+
+.phoneBtn {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .phoneBtn {
+    display: inline-flex;
+  }
+}
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 960px) {
+  .burger {
+    display: none;
+  }
+}
+
+.burgerBar {
+  display: block;
+  height: 2px;
+  width: 22px;
+  background: var(--text);
+  border-radius: 1px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+  margin-inline: auto;
+}
+
+.burgerBar[data-open='true']:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.burgerBar[data-open='true']:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  top: var(--header-h);
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 99;
+}
+
+@media (min-width: 960px) {
+  .mobileOverlay {
+    display: none;
+  }
+}
+
+.mobilePanel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(320px, 88vw);
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mobilePanel .navList {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.mobilePanel .navLink {
+  font-size: 1rem;
+}
